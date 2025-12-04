@@ -1,163 +1,103 @@
-# Mini Project 1 – User & Group Management (Group 14)
+# introduction to Linux Assignment1
 
-## Overview
+# in this assignment, I am going to explain what I am doing, why I am doing them and what I have learned through this Practical Assignment.
 
-This README documents the exact steps I, Steven, performed for Mini Project 1 on AWS EC2, including system setup, user and group creation, directory permissions, ACLs, SGID inheritance, sudo privileges, and backups.
 
-## AWS Setup
 
-* **Instance ID:** i-04474e0a16e1898c7
-* **Public IP:** 13.62.127.219
-* **Private IP:** 172.31.24.69
-* **Region:** Europe (Stockholm)
-* **AMI:** Amazon Linux 2023
-* **Instance Type:** t3.micro
-* **Users used to connect:** ec2-user → teamlead
+ # I am going to creat the structure of the work before answering the questions.
 
-### Actions performed
+ mkdir -p Linuxclass/practice:I use this command to creat Linuxclass as parent directory and practice as child directory.
+ ls : to see if the Linuxclass directory is there, yes it is there.
 
-* Launched EC2 instance
-* Created key pair and connected via SSH
-* Updated system: `sudo apt update && sudo apt upgrade -y`
+ cd Linuxclass: I use this command to go in parent directory Linuxclass.
+ ls : to check if practice is in parent directory as a child directory.
 
-## System Preparation
+ cd practice: changing directory from Linuxclass to practice.
+ mkdir else,command and P1: to create else,command and P1 in Practice subdirectory.
 
-Commands executed:
+ touch command: I used this to create a file Info in command subdirectory.
+ ls: to check if it is there.
 
-```bash
-hostname
-cat /etc/os-release
-uname -r
-free -h
-df -h
-ip addr show
-date
-sudo mkdir -p /opt/techstart
-ls -ld /opt/techstart
-```
+ cd -: one move backward from Command to Practice subdiectory.
+ cd P1:change directory to P1 to be able to work in it.
+ mkdir Hi P2: create Hi and P2 subdirectory in P1 subdirectory.
 
-* Verified system info and created project directory.
+ cd Hi :go to Hi directory to be able to work in it. 
+ touch Hello: create a file called Hello in Hi subdirectory.
+ mkdir P3: create P3 subdirectory.
 
-## Group Creation
+ cd P3: here I am going in P3 subdirectory.(cd P3) 
+ mkdir Here: create Here subdirectory.
+ touch hereWeAre: create a file hereWeAre.   
 
-Groups created:
+am done to create the structure, what I get from this activity is that you can't create a subdirectory in a file, file has to be conntaining data or information.
+using a Relative Path to write a command that takes me in my ho
 
-```bash
-sudo groupadd backend-dev
-sudo groupadd frontend-dev
-sudo groupadd devops-team
-sudo groupadd dev-all
-sudo groupadd team-leads
-```
+# Answering the Questions Practically.
 
-* Verified with: `getent group | grep dev`
-* Groups now exist: backend-dev, frontend-dev, devops-team, dev-all, team-leads
+1. i # using a relative path to write a command that takes me in my home Directory.
+cd or cd ~
+ii. # using a absolute path to write a command that takes me in my home Directory.
+cd/home/ 
 
-## User Account Creation
+2. i. # using a relative path to write a command that shows a long listing of Here.
+ls -l
 
-Users created:
+ii. # using absolute path to write a command that shows a long listing of Here.
+ls -l /workspaces/Introduction_to_linux/Linuxclass/P1/Hi/P3/here/
 
-```bash
-# Backend
-sudo useradd -m -c "Steven" -s /bin/bash -g backend-dev -G dev-all backend1
-sudo useradd -m -c "Akize" -s /bin/bash -g backend-dev -G dev-all backend2
-sudo useradd -m -c "Brown" -s /bin/bash -g backend-dev -G dev-all backend3
+3. # copy of the file P3 to command directory.
 
-# Frontend
-sudo useradd -m -c "Patricia" -s /bin/bash -g frontend-dev -G dev-all frontend1
-sudo useradd -m -c "Daniel" -s /bin/bash -g frontend-dev -G dev-all frontend2
-sudo useradd -m -c "Ruth" -s /bin/bash -g frontend-dev -G dev-all frontend3
+ i # if I am in P2 directory by using relative path.
+    cp -r ../Hi/P3  ../command
 
-# DevOps
-sudo useradd -m -c "James" -s /bin/bash -g devops-team -G dev-all devops1
-sudo useradd -m -c "Kelly" -s /bin/bash -g devops-team -G dev-all devops2
-sudo useradd -m -c "Peter" -s /bin/bash -g devops-team -G dev-all devops3
+ii. #  if I am in P3 directory by using relative path.
+cp -r ../P3/. ../command
 
-# Team Lead
-sudo useradd -m -c "Steven Lead" -s /bin/bash -g team-leads -G dev-all,wheel teamlead
-```
+iii. # if I am in command directory by using relative path.
+ cp -r ..P1/Hi/P3 ../command
 
-* Password for all users: `TechStart2025!`
-* Verified users with `getent passwd | grep '/home'` and `id <username>`
+iv. # use an absolute path.
+cp -r /workspaces/Introduction_to_linux/Linuxclass/practice/P1/Hi/P3/ ../command/
 
-## Shared Directory Structure & Permissions
 
-Directories created:
+4. # copy the files in P3 to the command directory.
 
-```bash
-sudo mkdir -p /opt/techstart/backend
-sudo mkdir -p /opt/techstart/frontend
-sudo mkdir -p /opt/techstart/devops
-sudo mkdir -p /opt/techstart/shared
-```
+ i. # if I am in P2 directory by using relative path.
+ cp ../Hi/P3/*/* ../command 
 
-Ownership and SGID set:
+ii.#  if I am in P3 directory by using relative path.
+cp ../P3/./*/* ../command
 
-```bash
-sudo chown root:backend-dev /opt/techstart/backend
-sudo chmod 2770 /opt/techstart/backend
+iii.# if I am in command directory by using relative path.
+ cp ../P1/Hi/P3/*/* ../command
 
-sudo chown root:frontend-dev /opt/techstart/frontend
-sudo chmod 2770 /opt/techstart/frontend
+iv.#  use an absolute path.
+cp  /workspaces/Introduction_to_linux/Linuxclass/practice/P1/Hi/P3/*/* ../command/
 
-sudo chown root:devops-team /opt/techstart/devops
-sudo chmod 2770 /opt/techstart/devops
 
-sudo chown root:dev-all /opt/techstart/shared
-sudo chmod 2770 /opt/techstart/shared
-```
 
-## ACLs
+   5. The difference between the two questions is that on Q3 I made a copy of the P3 directory with all its subdirectory and file but on Q4 I only made a copy of P3 its subdirectory and its file, I din't copy P3 directory. 
 
-Applied ACLs for shared folder:
 
-```bash
-sudo setfacl -m u:backend1:rwx /opt/techstart/shared
-sudo setfacl -m u:frontend1:rwx /opt/techstart/shared
-sudo setfacl -m u:devops1:rwx /opt/techstart/shared
-```
+   6. Yellow typically indicates a file. In this case, info and Hello are files.
 
-* Verified with `getfacl /opt/techstart/shared`
+  Blue typically indicates a directory. home, tmp, Linuxclass, Practice, Else, Command, P1, P2, P3, and Here are all directories.
 
-## Sudo Privileges
+  hereWeAre is  yellow. The reason is that it's shown as the end of a path and is at the bottom of the tree, which usually signifies a file. 
 
-* Team lead has sudo privileges through `wheel` group.
-* Verified:
 
-```bash
-su - teamlead
-sudo whoami
-# Output: root
-```
 
-## File Creation & SGID Inheritance
 
-Created test files to check SGID:
 
-```bash
-touch /opt/techstart/backend/testfile_backend.txt
-touch /opt/techstart/frontend/testfile_frontend.txt
-touch /opt/techstart/devops/testfile_devops.txt
-touch /opt/techstart/shared/sharedfile.txt
-```
 
-* Verified group inheritance using `ls -l`
 
-## Backup & Clean Up
 
-* Backup created:
 
-```bash
-sudo tar -czvf /home/teamlead/techstart_backup.tar.gz /opt/techstart
-```
 
-* EC2 instance stopped to avoid charges
-* Verified disk usage: `df -h`
 
-## Command History
 
-* All executed commands saved in `03_Command_History.txt`
 
----
 
-*This README reflects exactly what I did during Mini Project 1 on AWS EC2.*
+
+
