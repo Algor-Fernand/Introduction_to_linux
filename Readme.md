@@ -1,163 +1,141 @@
-# Mini Project 1 – User & Group Management (Group 14)
+README — Assignment 1: Introduction to Linux Basic Commands
 
-## Overview
+This assignment is part of COSC 8312 – Introduction to Linux.
+Its purpose is to help students gain hands-on experience with Linux navigation, file operations, and directory structures using both relative and absolute paths.
 
-This README documents the exact steps I, Steven, performed for Mini Project 1 on AWS EC2, including system setup, user and group creation, directory permissions, ACLs, SGID inheritance, sudo privileges, and backups.
+1. Repository Setup
 
-## AWS Setup
+I started the assignment by cloning the course repository:
 
-* **Instance ID:** i-04474e0a16e1898c7
-* **Public IP:** 13.62.127.219
-* **Private IP:** 172.31.24.69
-* **Region:** Europe (Stockholm)
-* **AMI:** Amazon Linux 2023
-* **Instance Type:** t3.micro
-* **Users used to connect:** ec2-user → teamlead
+git clone https://github.com/eliekayitare/Introduction_to_linux.git
 
-### Actions performed
 
-* Launched EC2 instance
-* Created key pair and connected via SSH
-* Updated system: `sudo apt update && sudo apt upgrade -y`
+Then I created a new branch following the required format:
 
-## System Preparation
+studentid_firstname_lastname_assignment1
 
-Commands executed:
 
-```bash
-hostname
-cat /etc/os-release
-uname -r
-free -h
-df -h
-ip addr show
-date
-sudo mkdir -p /opt/techstart
-ls -ld /opt/techstart
-```
+All changes were pushed only to this branch, as required.
 
-* Verified system info and created project directory.
+2. Directory Structure Used
 
-## Group Creation
+The assignment provided a file-system diagram. After replacing the example user (mcbishop) with my own login directory, the relevant structure was:
 
-Groups created:
+/
+└── home
+     └── <my_username>
+           └── Practice
+                 ├── Else
+                 ├── Command
+                 │     └── info
+                 ├── P1
+                 ├── Hi
+                 │    └── P2
+                 ├── Hello
+                 └── P3
+                       └── Here
+                            └── hereWeAre
 
-```bash
-sudo groupadd backend-dev
-sudo groupadd frontend-dev
-sudo groupadd devops-team
-sudo groupadd dev-all
-sudo groupadd team-leads
-```
 
-* Verified with: `getent group | grep dev`
-* Groups now exist: backend-dev, frontend-dev, devops-team, dev-all, team-leads
+This structure was used to answer all path-related questions.
 
-## User Account Creation
+3. Tasks Completed
+3.1. Navigation Commands
 
-Users created:
+I practiced navigating from the P3 directory back to my home directory using both:
 
-```bash
-# Backend
-sudo useradd -m -c "Steven" -s /bin/bash -g backend-dev -G dev-all backend1
-sudo useradd -m -c "Akize" -s /bin/bash -g backend-dev -G dev-all backend2
-sudo useradd -m -c "Brown" -s /bin/bash -g backend-dev -G dev-all backend3
+Relative path navigation
 
-# Frontend
-sudo useradd -m -c "Patricia" -s /bin/bash -g frontend-dev -G dev-all frontend1
-sudo useradd -m -c "Daniel" -s /bin/bash -g frontend-dev -G dev-all frontend2
-sudo useradd -m -c "Ruth" -s /bin/bash -g frontend-dev -G dev-all frontend3
+Absolute path navigation
 
-# DevOps
-sudo useradd -m -c "James" -s /bin/bash -g devops-team -G dev-all devops1
-sudo useradd -m -c "Kelly" -s /bin/bash -g devops-team -G dev-all devops2
-sudo useradd -m -c "Peter" -s /bin/bash -g devops-team -G dev-all devops3
+This reinforced my understanding of how Linux resolves directory paths based on current location.
 
-# Team Lead
-sudo useradd -m -c "Steven Lead" -s /bin/bash -g team-leads -G dev-all,wheel teamlead
-```
+3.2. Listing Directory Contents
 
-* Password for all users: `TechStart2025!`
-* Verified users with `getent passwd | grep '/home'` and `id <username>`
+I used the command:
 
-## Shared Directory Structure & Permissions
+ls -l
 
-Directories created:
 
-```bash
-sudo mkdir -p /opt/techstart/backend
-sudo mkdir -p /opt/techstart/frontend
-sudo mkdir -p /opt/techstart/devops
-sudo mkdir -p /opt/techstart/shared
-```
+to display a long listing of the Here directory using:
 
-Ownership and SGID set:
+Relative paths
 
-```bash
-sudo chown root:backend-dev /opt/techstart/backend
-sudo chmod 2770 /opt/techstart/backend
+Absolute paths
 
-sudo chown root:frontend-dev /opt/techstart/frontend
-sudo chmod 2770 /opt/techstart/frontend
+This demonstrated how Linux displays permissions, owners, sizes, and timestamps.
 
-sudo chown root:devops-team /opt/techstart/devops
-sudo chmod 2770 /opt/techstart/devops
+3.3. Copying a Single File (P3)
 
-sudo chown root:dev-all /opt/techstart/shared
-sudo chmod 2770 /opt/techstart/shared
-```
+Even though P3 appears as a directory in the diagram, the assignment required treating it as a file for this specific question.
 
-## ACLs
+I wrote commands to copy P3 into the Command directory from different locations, using both:
 
-Applied ACLs for shared folder:
+Relative paths
 
-```bash
-sudo setfacl -m u:backend1:rwx /opt/techstart/shared
-sudo setfacl -m u:frontend1:rwx /opt/techstart/shared
-sudo setfacl -m u:devops1:rwx /opt/techstart/shared
-```
+Absolute paths
 
-* Verified with `getfacl /opt/techstart/shared`
+This section clarified how file copying works depending on the starting directory.
 
-## Sudo Privileges
+3.4. Copying All Files Inside P3
 
-* Team lead has sudo privileges through `wheel` group.
-* Verified:
+Here, P3 was correctly treated as a directory.
+I wrote commands to copy its contents into the Command directory using:
 
-```bash
-su - teamlead
-sudo whoami
-# Output: root
-```
+Three different relative paths
 
-## File Creation & SGID Inheritance
+One absolute path
 
-Created test files to check SGID:
+I also practiced using * to copy multiple files.
 
-```bash
-touch /opt/techstart/backend/testfile_backend.txt
-touch /opt/techstart/frontend/testfile_frontend.txt
-touch /opt/techstart/devops/testfile_devops.txt
-touch /opt/techstart/shared/sharedfile.txt
-```
+3.5. Understanding Terminal Colors
 
-* Verified group inheritance using `ls -l`
+I identified what different color codes represent in Linux:
 
-## Backup & Clean Up
+Blue — directories
 
-* Backup created:
+Yellow — executable files
 
-```bash
-sudo tar -czvf /home/teamlead/techstart_backup.tar.gz /opt/techstart
-```
+White — regular files
 
-* EC2 instance stopped to avoid charges
-* Verified disk usage: `df -h`
+Based on this, I explained what the colors in the diagram meant and what color hereWeAre should be.
 
-## Command History
+4. Why These Tasks Were Important
 
-* All executed commands saved in `03_Command_History.txt`
+These tasks helped me understand:
 
----
+How to move confidently through a directory structure
 
-*This README reflects exactly what I did during Mini Project 1 on AWS EC2.*
+The difference between absolute and relative paths
+
+How copying behaves with files vs. directories
+
+How the Linux CLI visually distinguishes file types
+
+How to organize and document my work using Git
+
+These skills form the foundational knowledge needed for working effectively in any Linux environment.
+
+5. What I Learned
+
+From this assignment, I learned:
+
+How to navigate complex directory structures without making mistakes
+
+When to use absolute vs. relative paths
+
+How to copy single files and multiple files
+
+How terminal colors help identify file types
+
+How to create clean, structured documentation using Markdown
+
+How to manage work properly using Git branching
+
+Overall, the assignment strengthened my Linux command-line confidence and improved my workflow discipline.
+
+6. Files Included in This Submission
+
+Screenshots File: Contains the commands I used and their outputs
+
+README.md: This documentation file
