@@ -1,98 +1,82 @@
-# Assignment 2
+# Assignment 2 – Linux File System, Permissions, and Forensics  
 
-## 📌 What I Did
+## 📌 Overview  
+This assignment involved completing **17 Linux-based tasks** focused on file system management, permissions, and forensic investigation. The work required practical use of Linux commands to explore system directories, manage files, analyze logs, and enforce security principles.  
 
-In this assignment, I completed 17 Linux-based tasks that covered: -
-Investigating critical system directories for forensic analysis. -
-Creating complex project structures using `mkdir` with brace
-expansion. - Navigating directories efficiently with limited `cd`
-usage. - Organizing files with wildcards, expansions, and find
-commands. - Comparing Linux vs Windows file formats (line endings). -
-Performing log analysis and compression experiments. - Setting up user
-and group permissions, sudo escalation, and forensic environments.
+---
 
-Each task was solved using appropriate Linux commands, with explanations
-provided for **why** the command was used and its forensic/security
-implications.
+## 🛠️ What I Did  
+- Investigated critical system directories (`/etc`, `/bin`, `/tmp`, `/boot`) for forensic analysis.  
+- Built complex project structures using `mkdir` with brace expansion.  
+- Navigated directories efficiently with minimal `cd` usage.  
+- Organized files using wildcards, expansions, and `find`.  
+- Compared Linux vs Windows file formats (line endings: LF vs CRLF).  
+- Performed log analysis and experimented with compression tools (`gzip`, `bzip2`, `xz`).  
+- Configured user and group permissions, tested sudo escalation, and simulated forensic environments.  
 
-------------------------------------------------------------------------
+Each task was documented with the commands used, explanations of **why** they were chosen, and their forensic/security implications.  
 
-## 🎯 Why I Did It
+---
 
-The purpose of these tasks was to: - Strengthen practical Linux
-administration skills. - Learn advanced file system navigation and
-manipulation techniques. - Understand forensic investigation practices
-for compromised systems. - Apply principles of **least privilege**,
-**auditability**, and **automation** in Linux environments. - Gain
-hands-on experience with real-world tasks (log analysis, backup
-strategies, archive management).
+## 🎯 Purpose  
+The tasks were designed to:  
+- Strengthen Linux administration and troubleshooting skills.  
+- Practice advanced file system navigation and manipulation.  
+- Understand forensic investigation techniques for compromised systems.  
+- Apply principles of **least privilege**, **auditability**, and **automation**.  
+- Gain hands-on experience with real-world scenarios such as log analysis, backups, and permission audits.  
 
-------------------------------------------------------------------------
+---
 
-## 📖 What I Learned
+## 📖 Key Learnings  
 
-Through this assignment, I gained the following insights:
+1. **System Forensics**  
+   - Attackers often exploit `/etc`, `/bin`, `/tmp`, `/boot`.  
+   - Timestamps, ownership, and special permissions are critical for detecting anomalies.  
 
-1.  **System Forensics**
-    -   How attackers might exploit `/etc`, `/bin`, `/tmp`, `/boot`, and
-        how investigators should examine them.
-    -   Importance of timestamps, ownership, and special permissions in
-        detecting anomalies.
-2.  **Linux File Operations**
-    -   Advanced use of `mkdir`, wildcards, brace expansion, and `find`
-        to automate bulk operations.
-    -   How to manipulate and organize large numbers of files
-        efficiently.
-3.  **Cross-Platform Issues**
-    -   Windows and Linux handle line endings differently (`CRLF` vs
-        `LF`), which causes subtle issues in scripts and logs.
-4.  **Archiving & Compression**
-    -   Tradeoffs between gzip, bzip2, and xz (speed vs ratio).\
-    -   Why already-compressed files should not be recompressed.
-5.  **User Management & Security**
-    -   Difference between system and normal users in `/etc/passwd`.\
-    -   Risks of misconfigured group memberships.\
-    -   How to properly audit sudo privileges.
-6.  **Automation & Backups**
-    -   Automating cleanup of temporary files and backup rotation using
-        `find` + cron jobs.\
-    -   Naming conventions to prevent conflicts.
+2. **File Operations**  
+   - Efficient use of `mkdir`, wildcards, brace expansion, and `find` for bulk operations.  
+   - Organizing large sets of files systematically.  
 
-------------------------------------------------------------------------
+3. **Cross-Platform Issues**  
+   - Differences in line endings (`LF` vs `CRLF`) can break scripts/logs when moving between Linux and Windows.  
 
-## ⚡ Challenges Faced
+4. **Archiving & Compression**  
+   - Trade-offs between `gzip`, `bzip2`, and `xz` (speed vs compression ratio).  
+   - Avoid recompressing already-compressed files.  
 
--   Remembering exact options for commands like `find`, `tar`, and
-    `zip`.
--   Ensuring that brace expansions created exactly the required
-    structures (sometimes too many files!).
--   Handling differences in file formats when moving between Linux and
-    Windows.
--   Understanding the subtle differences between `sudo -i`, `sudo su`,
-    and `su -`.
+5. **User Management & Security**  
+   - Distinction between system and normal users in `/etc/passwd`.  
+   - Risks of misconfigured groups and improper sudo privileges.  
 
-------------------------------------------------------------------------
+6. **Automation & Backups**  
+   - Automating cleanup and backup rotation with `find` + cron jobs.  
+   - Importance of consistent naming conventions.  
 
-## ✅ Recommendations
+---
 
--   **For Security:** Always verify permissions (`ls -l`, `stat`) when
-    doing forensic work. Look for SUID, SGID, and world-writable files.\
--   **For Backups:** Use `tar.gz` for general purpose backups (fast +
-    good compression), `xz` only when space is critical.\
--   **For Logs:** Use `less` instead of `cat` on remote servers to save
-    bandwidth.\
--   **For Automation:** Combine `find` with scripts for cleanup,
-    auditing, and monitoring.\
--   **For Permissions:** Apply **least privilege** -- only give
-    users/groups what they need. Audit `/etc/sudoers` regularly.
+## ⚡ Challenges  
+- Remembering exact options for commands like `find`, `tar`, and `zip`.  
+- Controlling brace expansions to avoid unintended extra files.  
+- Handling file format differences between Linux and Windows.  
+- Understanding subtle differences between `sudo -i`, `sudo su`, and `su -`.  
 
-------------------------------------------------------------------------
+---
 
-## 📌 Conclusion
+## ✅ Recommendations  
+- **Security:** Always verify permissions (`ls -l`, `stat`), and check for SUID/SGID or world-writable files.  
+- **Backups:** Use `tar.gz` for general backups; reserve `xz` for space-critical cases.  
+- **Logs:** Use `less` instead of `cat` on remote servers to save bandwidth.  
+- **Automation:** Combine `find` with scripts for cleanup, auditing, and monitoring.  
+- **Permissions:** Apply least privilege principles and audit `/etc/sudoers` regularly.  
 
-This assignment gave me hands-on exposure to real-world Linux
-administration, file system management, and forensic analysis.\
-It reinforced **security best practices** (permissions, sudo, logs) and
-**efficiency skills** (brace expansion, wildcards, automation).\
-The skills gained are directly applicable to **system administration,
-DevOps, and cybersecurity forensics**.
+---
+
+## 📌 Conclusion  
+This assignment provided **hands-on exposure** to Linux administration, file system management, and forensic analysis. It reinforced:  
+- **Security best practices** (permissions, sudo, logs).  
+- **Efficiency techniques** (brace expansion, wildcards, automation).  
+
+The skills gained are directly applicable to **system administration, DevOps, and cybersecurity forensics**.  
+
+---
